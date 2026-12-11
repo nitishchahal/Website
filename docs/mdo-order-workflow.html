@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MDO Order Workflow — Swimlane Flowchart</title>
+  <style>
+    :root {
+      --bg: #f6f7f9;
+      --panel: #ffffff;
+      --text: #1a1d21;
+      --muted: #5c6570;
+      --border: #dde1e6;
+      --accent: #0f62fe;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: "Segoe UI", system-ui, -apple-system, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+    }
+    header {
+      background: var(--panel);
+      border-bottom: 1px solid var(--border);
+      padding: 1.25rem 1.5rem;
+    }
+    header h1 {
+      margin: 0 0 0.35rem;
+      font-size: 1.35rem;
+      font-weight: 600;
+    }
+    header p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 0.95rem;
+      max-width: 72rem;
+    }
+    .legend {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.75rem 1.25rem;
+      margin-top: 1rem;
+      font-size: 0.85rem;
+    }
+    .legend span {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+    }
+    .swatch {
+      width: 14px;
+      height: 14px;
+      border-radius: 3px;
+      border: 1px solid var(--border);
+    }
+    .swatch-notify { background: #e8f4fc; border-color: #1565c0; }
+    .swatch-decision { background: #fff8e1; border-color: #f9a825; }
+    .swatch-status { background: #f3e5f5; border-color: #6a1b9a; }
+    .swatch-link { background: #e8f5e9; border-color: #2e7d32; }
+    main {
+      padding: 1rem 1.5rem 2rem;
+    }
+    .diagram-wrap {
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      overflow: auto;
+      padding: 1rem;
+      min-height: 480px;
+    }
+    .mermaid {
+      min-width: 960px;
+    }
+    footer {
+      padding: 0 1.5rem 1.5rem;
+      font-size: 0.85rem;
+      color: var(--muted);
+    }
+    footer a { color: var(--accent); }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>MDO Order Workflow</h1>
+    <p>
+      End-to-end swimlane flow: Manufacturer, Dealer (multi-location), Rep Group (app + email with status),
+      Asset PO through shipping, General Contractor and Installer quotations with dealer approvals, and Service tickets linked to the same order/asset.
+    </p>
+    <div class="legend" aria-label="Diagram legend">
+      <span><i class="swatch swatch-notify"></i> Rep Group stage-change alert</span>
+      <span><i class="swatch swatch-decision"></i> Decision / approval</span>
+      <span><i class="swatch swatch-status"></i> Status milestone</span>
+      <span><i class="swatch swatch-link"></i> Order / asset linkage</span>
+    </div>
+  </header>
+  <main>
+    <div class="diagram-wrap">
+      <pre class="mermaid" id="mdo-flow">
+flowchart TB
+  classDef notify fill:#e8f4fc,stroke:#1565c0,stroke-width:1px
+  classDef decision fill:#fff8e1,stroke:#f9a825,stroke-width:2px
+  classDef status fill:#f3e5f5,stroke:#6a1b9a,stroke-width:1px
+  classDef link fill:#e8f5e9,stroke:#2e7d32,stroke-width:1px
+
+  subgraph MANUFACTURER["Swimlane: Manufacturer"]
+    direction TB
+    M_START([Workflow start])
+    M_CATALOG[Catalog / product & pricing setup]
+    M_PO_SCREEN[Screen: Asset PO & Orders]
+    M_CREATE_PO[Action: Create / manage Asset PO]
+    M_PO_STATUS["Status: PO_CREATED"]
+    M_INV_SCREEN[Screen: PO Invoice]
+    M_SUBMIT_INV[Action: Submit PO invoice]
+    M_PAY_VERIFY_PO[Action: Payment verification — PO invoice]
+    M_PAY_PO_OK{PO payment verified?}
+    M_PROD_SCREEN[Screen: Asset Production Entry]
+    M_PROD_ENTRY[Action: Enter production details]
+    M_PROD_STATUS["Status: IN_PRODUCTION"]
+    M_TEST_SCREEN[Screen: Asset Testing Entry]
+    M_TEST_ENTRY[Action: Enter testing results]
+    M_TEST_STATUS["Status: TESTING_COMPLETE"]
+    M_PRECRATE_PAY[Action: Payment verification — pre-crating]
+    M_PRECRATE_OK{Pre-crating payment verified?}
+    M_CRATE_SCREEN[Screen: Crating]
+    M_CRATE[Action: Complete crating]
+    M_CRATE_STATUS["Status: CRATED"]
+    M_SHIP_SCREEN[Screen: Shipping]
+    M_SHIP[Action: Dispatch / tracking entry]
+    M_SHIP_STATUS["Status: SHIPPED"]
+    M_HANDOFF_GC[Handoff: Asset shipped to job site / GC]
+
+    M_START --> M_CATALOG
+    M_CATALOG --> M_PO_SCREEN
+    M_PO_SCREEN --> M_CREATE_PO --> M_PO_STATUS
+    M_PO_STATUS --> M_INV_SCREEN --> M_SUBMIT_INV --> M_PAY_VERIFY_PO --> M_PAY_PO_OK
+    M_PAY_PO_OK -->|No — hold / rework| M_INV_SCREEN
+    M_PAY_PO_OK -->|Yes| M_PROD_SCREEN --> M_PROD_ENTRY --> M_PROD_STATUS
+    M_PROD_STATUS --> M_TEST_SCREEN --> M_TEST_ENTRY --> M_TEST_STATUS
+    M_TEST_STATUS --> M_PRECRATE_PAY --> M_PRECRATE_OK
+    M_PRECRATE_OK -->|No — hold| M_PRECRATE_PAY
+    M_PRECRATE_OK -->|Yes| M_CRATE_SCREEN --> M_CRATE --> M_CRATE_STATUS
+    M_CRATE_STATUS --> M_SHIP_SCREEN --> M_SHIP --> M_SHIP_STATUS --> M_HANDOFF_GC
+  end
+
+  subgraph DEALER["Swimlane: Dealer"]
+    direction TB
+    D_LOGIN[Screen: Dealer portal login]
+    D_LOC{Select dealer location}
+    D_LOC_A[Location A — place order]
+    D_LOC_B[Location B — place order]
+    D_LOC_N[Location N — place order]
+    D_ORDER_SCREEN[Screen: Create / submit MDO order]
+    D_SUBMIT[Action: Submit order]
+    D_ORDER_STATUS["Status: ORDER_SUBMITTED"]
+    D_TRACK[Screen: Order tracking — all locations]
+    D_GC_INBOX[Screen: GC quotation & invoice inbox]
+    D_GC_REVIEW{Approve GC quotation & invoice?}
+    D_GC_REJECT[Action: Request revision / reject]
+    D_GC_APPROVED["Status: GC_WORK_AUTHORIZED"]
+    D_INST_INBOX[Screen: Installer quotation inbox]
+    D_INST_REVIEW{Approve installer quotation?}
+    D_INST_REJECT[Action: Request revision / reject]
+    D_INST_APPROVED["Status: INSTALLATION_AUTHORIZED"]
+    D_INSTALL_DONE[Notification: Installation complete]
+
+    D_LOGIN --> D_LOC
+    D_LOC --> D_LOC_A & D_LOC_B & D_LOC_N
+    D_LOC_A & D_LOC_B & D_LOC_N --> D_ORDER_SCREEN
+    D_ORDER_SCREEN --> D_SUBMIT --> D_ORDER_STATUS
+    D_ORDER_STATUS --> D_TRACK
+    D_GC_INBOX --> D_GC_REVIEW
+    D_GC_REVIEW -->|No| D_GC_REJECT
+    D_GC_REJECT -.-> D_GC_INBOX
+    D_GC_REVIEW -->|Yes| D_GC_APPROVED
+    D_INST_INBOX --> D_INST_REVIEW
+    D_INST_REVIEW -->|No| D_INST_REJECT
+    D_INST_REJECT -.-> D_INST_INBOX
+    D_INST_REVIEW -->|Yes| D_INST_APPROVED
+  end
+
+  subgraph REP_GROUP["Swimlane: Rep Group"]
+    direction TB
+    RG_APP[In-app notification center]
+    RG_EMAIL[Email notification]
+    RG_STATUS["Shows current order stage / status on each alert"]
+    RG_COMMENT[Action: Comment / reply via email thread]
+    RG_SYNC[Comments synced to order activity log]
+
+    RG_APP --- RG_STATUS
+    RG_EMAIL --- RG_STATUS
+    RG_EMAIL --> RG_COMMENT --> RG_SYNC
+  end
+
+  subgraph GENERAL_CONTRACTOR["Swimlane: General Contractor"]
+    direction TB
+    GC_READY[Asset on site / shipping confirmed]
+    GC_QUOTE_SCREEN[Screen: Quotation builder]
+    GC_SHARE[Action: Share quotation + invoice with Dealer]
+    GC_WAIT[Wait for dealer approval]
+    GC_REVISE[Action: Revise quotation / invoice]
+    GC_WORK[Action: Perform contractor work]
+    GC_WORK_STATUS["Status: CONTRACTOR_WORK_COMPLETE"]
+    GC_HANDOFF_INST[Handoff: Site ready for installer]
+
+    GC_READY --> GC_QUOTE_SCREEN --> GC_SHARE --> GC_WAIT
+    D_GC_REJECT --> GC_REVISE
+    GC_REVISE --> GC_SHARE
+    D_GC_APPROVED --> GC_WORK --> GC_WORK_STATUS --> GC_HANDOFF_INST
+  end
+
+  subgraph INSTALLER["Swimlane: Installer"]
+    direction TB
+    I_SITE[Site ready from GC]
+    I_QUOTE_SCREEN[Screen: Installer quotation]
+    I_SHARE[Action: Share quotation with Dealer]
+    I_WAIT[Wait for dealer approval]
+    I_REVISE[Action: Revise quotation]
+    I_INSTALL[Action: Perform installation]
+    I_INSTALL_STATUS["Status: INSTALLATION_COMPLETE"]
+
+    I_SITE --> I_QUOTE_SCREEN --> I_SHARE --> I_WAIT
+    D_INST_REJECT --> I_REVISE
+    I_REVISE --> I_SHARE
+    D_INST_APPROVED --> I_INSTALL --> I_INSTALL_STATUS
+  end
+
+  subgraph SERVICE_TEAM["Swimlane: Service Team"]
+    direction TB
+    ST_TRIGGER([Post-installation])
+    ST_TICKET_SCREEN[Screen: Service ticket]
+    ST_CREATE[Action: Create service ticket]
+    ST_LINK["Linked to same Order ID + Asset ID"]
+    ST_ONGOING[Action: Triage, dispatch, resolve, close]
+
+    ST_TRIGGER --> ST_TICKET_SCREEN --> ST_CREATE --> ST_LINK --> ST_ONGOING
+  end
+
+  M_CATALOG -.-> D_LOGIN
+  D_ORDER_STATUS --> M_PO_SCREEN
+
+  D_ORDER_STATUS --> RG_NOTIFY1{{Stage change}}
+  M_PO_STATUS --> RG_NOTIFY2{{Stage change}}
+  M_PAY_PO_OK -->|Yes| RG_NOTIFY3{{Stage change}}
+  M_PROD_STATUS --> RG_NOTIFY4{{Stage change}}
+  M_TEST_STATUS --> RG_NOTIFY5{{Stage change}}
+  M_PRECRATE_OK -->|Yes| RG_NOTIFY6{{Stage change}}
+  M_CRATE_STATUS --> RG_NOTIFY7{{Stage change}}
+  M_SHIP_STATUS --> RG_NOTIFY8{{Stage change}}
+  D_GC_APPROVED --> RG_NOTIFY9{{Stage change}}
+  GC_WORK_STATUS --> RG_NOTIFY10{{Stage change}}
+  D_INST_APPROVED --> RG_NOTIFY11{{Stage change}}
+  I_INSTALL_STATUS --> RG_NOTIFY12{{Stage change}}
+
+  RG_NOTIFY1 & RG_NOTIFY2 & RG_NOTIFY3 & RG_NOTIFY4 & RG_NOTIFY5 & RG_NOTIFY6 & RG_NOTIFY7 & RG_NOTIFY8 & RG_NOTIFY9 & RG_NOTIFY10 & RG_NOTIFY11 & RG_NOTIFY12 --> RG_APP
+  RG_NOTIFY1 & RG_NOTIFY2 & RG_NOTIFY3 & RG_NOTIFY4 & RG_NOTIFY5 & RG_NOTIFY6 & RG_NOTIFY7 & RG_NOTIFY8 & RG_NOTIFY9 & RG_NOTIFY10 & RG_NOTIFY11 & RG_NOTIFY12 --> RG_EMAIL
+
+  D_TRACK -. monitors .-> M_PO_STATUS
+  M_HANDOFF_GC --> GC_READY
+  D_TRACK -.-> GC_READY
+  GC_SHARE --> D_GC_INBOX
+  D_GC_APPROVED --> GC_WORK
+  GC_HANDOFF_INST --> I_SITE
+  I_SHARE --> D_INST_INBOX
+  D_INST_APPROVED --> I_INSTALL
+  D_INSTALL_DONE --- I_INSTALL_STATUS
+  I_INSTALL_STATUS --> ST_TRIGGER
+
+  class RG_NOTIFY1,RG_NOTIFY2,RG_NOTIFY3,RG_NOTIFY4,RG_NOTIFY5,RG_NOTIFY6,RG_NOTIFY7,RG_NOTIFY8,RG_NOTIFY9,RG_NOTIFY10,RG_NOTIFY11,RG_NOTIFY12 notify
+  class M_PAY_PO_OK,M_PRECRATE_OK,D_GC_REVIEW,D_INST_REVIEW,D_LOC decision
+  class M_PO_STATUS,M_PROD_STATUS,M_TEST_STATUS,M_CRATE_STATUS,M_SHIP_STATUS,D_ORDER_STATUS,D_GC_APPROVED,D_INST_APPROVED,GC_WORK_STATUS,I_INSTALL_STATUS status
+  class ST_LINK link
+      </pre>
+    </div>
+  </main>
+  <footer>
+    Source: <a href="./diagrams/mdo-order-workflow.mmd">diagrams/mdo-order-workflow.mmd</a> ·
+    Narrative: <a href="./mdo-order-workflow.md">mdo-order-workflow.md</a>
+  </footer>
+  <script type="module">
+    import mermaid from "https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.esm.min.mjs";
+    mermaid.initialize({
+      startOnLoad: true,
+      theme: "neutral",
+      flowchart: {
+        useMaxWidth: false,
+        htmlLabels: true,
+        curve: "basis",
+        subGraphTitleMargin: { top: 8, bottom: 8 },
+      },
+      securityLevel: "loose",
+    });
+  </script>
+</body>
+</html>

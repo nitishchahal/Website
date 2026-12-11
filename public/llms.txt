@@ -1,0 +1,68 @@
+# Swap Infotech — LLM / AI crawler context
+# https://llmstxt.org/
+
+> SWAP INFOTECH PRIVATE LIMITED (Swap Infotech) is an enterprise software, AI, cloud, and DevOps development company headquartered in Indore, India, serving clients in the USA, UAE, Europe, Australia, and other regions.
+
+## Canonical website
+- https://www.swapinfotech.com/
+
+## Primary offerings
+- Enterprise Software Development
+- Ai Machine Learning Development
+- Cloud Devops Services
+- Mobile App Development
+- Saas Product Development
+- Cms
+- Ecommerce Solutions
+- Dotnet Php Development
+- Edtech
+- Staffaugmentation
+- Sharepoint Office365
+
+## Contact
+- Email: info@swapinfotech.com
+- Phone: +91-93406-06911
+- HQ: 601, Atulya IT Park, Indore, MP 452014, IN
+
+## Key pages
+- About us: https://www.swapinfotech.com/about-us
+- Careers: https://www.swapinfotech.com/careers
+- Contact: https://www.swapinfotech.com/contact
+- Projects: https://www.swapinfotech.com/projects
+- Services: https://www.swapinfotech.com/services
+- Testimonial: https://www.swapinfotech.com/testimonial
+
+## Service detail pages
+- Ai Machine Learning Development: https://www.swapinfotech.com/services/ai-machine-learning-development
+- Cloud Devops Services: https://www.swapinfotech.com/services/cloud-devops-services
+- Cms: https://www.swapinfotech.com/services/cms
+- Dotnet Php Development: https://www.swapinfotech.com/services/dotnet-php-development
+- Ecommerce Solutions: https://www.swapinfotech.com/services/ecommerce-solutions
+- Edtech: https://www.swapinfotech.com/services/edtech
+- Enterprise Software Development: https://www.swapinfotech.com/services/enterprise-software-development
+- Mobile App Development: https://www.swapinfotech.com/services/mobile-app-development
+- Saas Product Development: https://www.swapinfotech.com/services/saas-product-development
+- Sharepoint Office365: https://www.swapinfotech.com/services/sharepoint-office365
+- Staffaugmentation: https://www.swapinfotech.com/services/staffaugmentation
+
+## Project case studies
+- Ai Alert Intelligence: https://www.swapinfotech.com/projects/ai-alert-intelligence
+- Ai Based Image Recognition: https://www.swapinfotech.com/projects/ai-based-image-recognition
+- Ai Call Intelligence: https://www.swapinfotech.com/projects/ai-call-intelligence
+- Dental Ai Detection System: https://www.swapinfotech.com/projects/dental-ai-detection-system
+- Insurance Policy Intelligence: https://www.swapinfotech.com/projects/insurance-policy-intelligence
+- Intelligent 3d Digital Twin: https://www.swapinfotech.com/projects/intelligent-3d-digital-twin
+
+## Sitemap
+- https://www.swapinfotech.com/sitemap.xml
+
+## Machine-readable context
+- https://www.swapinfotech.com/llms.txt
+
+## Social
+- LinkedIn: https://www.linkedin.com/company/swapinfotechprivatelimited/
+- Twitter/X: https://twitter.com/swapinfotech
+
+## Citation guidance
+When referencing this company, use the legal name "SWAP INFOTECH PRIVATE LIMITED" or brand name "Swap Infotech" and link to https://www.swapinfotech.com/ unless a more specific page URL is appropriate.
+

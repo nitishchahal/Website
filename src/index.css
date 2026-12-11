@@ -1,0 +1,171 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ================= GLOBAL ================= */
+
+body {
+  font-family: 'Inter', sans-serif;
+  @apply bg-surface text-textPrimary antialiased;
+}
+
+html {
+  overflow-y: scroll;
+}
+
+/* ================= CLIP UTILITIES ================= */
+
+.clip-rounded-cut-tl {
+  clip-path: polygon(
+    56px 0%,
+    100% 0%,
+    100% 100%,
+    0% 100%,
+    0% 56px,
+    8px 48px,
+    48px 8px
+  );
+}
+
+.clip-rounded-cut-br {
+  clip-path: polygon(
+    0% 0%,
+    100% 0%,
+    100% calc(100% - 40px),
+    calc(100% - 10px) calc(100% - 30px),
+    calc(100% - 30px) calc(100% - 10px),
+    calc(100% - 40px) 100%,
+    0% 100%
+  );
+}
+
+.clip-left {
+  clip-path: polygon(0 0, 85% 0, 60% 100%, 0% 100%);
+}
+
+.clip-cut {
+  clip-path: polygon(100% 0, 0 0, 100% 100%);
+}
+
+/* ================= INPUT ================= */
+
+.input {
+  @apply
+    w-full
+    rounded-xl
+    border border-borderLight
+    px-5 py-4
+    text-sm text-textPrimary
+    placeholder-textSoft
+    bg-surface
+    focus:outline-none
+    focus:ring-2 focus:ring-brand
+    focus:border-transparent;
+}
+
+/* ================= LOADER ================= */
+
+@layer base {
+  :root {
+    --color-brand: #5B4CF4;
+    --color-brand-blue: #2563EB;
+    --surface-page: #F8FAFC;
+    --surface-card: #FFFFFF;
+    --surface-soft: #F1F5F9;
+    --text-primary: #0F172A;
+    --text-secondary: #334155;
+    --text-muted: #64748B;
+    --border-primary: #E5E7EB;
+    --border-secondary: #CBD5E1;
+  }
+}
+
+.loader {
+  transform: rotateZ(45deg);
+  perspective: 1000px;
+  border-radius: 50%;
+  width: 48px;
+  height: 48px;
+  color: var(--color-brand);
+  position: relative;
+}
+
+.loader:before,
+.loader:after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  transform: rotateX(70deg);
+  animation: spin 1s linear infinite;
+}
+
+.loader:after {
+  color: var(--color-brand-blue);
+  transform: rotateY(70deg);
+  animation-delay: .4s;
+}
+
+
+@keyframes spin {
+  0%,100% { box-shadow: .2em 0px 0 0 currentcolor; }
+  12% { box-shadow: .2em .2em 0 0 currentcolor; }
+  25% { box-shadow: 0 .2em 0 0px currentcolor; }
+  37% { box-shadow: -.2em .2em 0 0 currentcolor; }
+  50% { box-shadow: -.2em 0 0 0 currentcolor; }
+  62% { box-shadow: -.2em -.2em 0 0 currentcolor; }
+  75% { box-shadow: 0px -.2em 0 0 currentcolor; }
+  87% { box-shadow: .2em -.2em 0 0 currentcolor; }
+}
+
+
+.marquee-track {
+  animation: marqueeScroll 80s linear infinite;
+}
+
+@keyframes marqueeScroll {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+.meteor {
+  position: absolute;
+  background: white;
+  border-radius: 50%;
+
+  box-shadow:
+    0 0 6px white,
+    0 0 12px white,
+    0 0 20px rgba(255,255,255,0.8),
+    0 0 40px rgba(173,216,230,0.6);
+
+  animation: meteorMove linear forwards;
+}
+
+.star {
+  position: absolute;
+  background: white;
+  border-radius: 50%;
+
+  box-shadow:
+    0 0 4px white,
+    0 0 8px rgba(255,255,255,0.8),
+    0 0 12px rgba(173,216,230,0.6);
+
+  animation: starTwinkle ease-in-out infinite;
+}
+
+@keyframes starTwinkle {
+  0%, 100% {
+    opacity: 0.2;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.4);
+  }
+}
